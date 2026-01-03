@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.compare.mapper.SchemaCompareMapper">
+
+    <select id="listTables" resultType="string">
+        SELECT TABLE_NAME
+        FROM information_schema.TABLES
+        WHERE TABLE_SCHEMA = #{schema}
+          AND TABLE_TYPE = 'BASE TABLE'
+    </select>
+
+    <select id="listColumns" resultType="com.example.demo.compare.model.ColumnInfo">
+        SELECT TABLE_NAME        AS tableName,
+               COLUMN_NAME       AS columnName,
+               DATA_TYPE         AS dataType,
+               COLUMN_TYPE       AS columnType,
+               CHARACTER_SET_NAME AS characterSetName,
+               COLLATION_NAME    AS collationName,
+               ORDINAL_POSITION  AS ordinalPosition
+        FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = #{schema}
+    </select>
+
+    <select id="listIndexes" resultType="com.example.demo.compare.model.IndexRow">
+        SELECT TABLE_NAME   AS tableName,
+               INDEX_NAME   AS indexName,
+               SEQ_IN_INDEX AS seqInIndex,
+               COLUMN_NAME  AS columnName,
+               INDEX_TYPE   AS indexType,
+               NON_UNIQUE   AS nonUnique
+        FROM information_schema.STATISTICS
+        WHERE TABLE_SCHEMA = #{schema}
+    </select>
+
+</mapper>
